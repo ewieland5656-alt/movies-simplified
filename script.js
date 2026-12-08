@@ -1,16 +1,15 @@
 const API_KEY = `e2876a`;
-const searchForm = document.querySelector('#searchForm');
-// console.log(searchForm) null
+const searchForm = document.querySelector("#searchForm");
+// console.log(searchForm)
 const searchInput = document.querySelector(`#searchInput`);
 const moviesGrid = document.querySelector(`#moviesGrid`);
 
 let currentMovies = [];
 
-
-document.addEventListener('submit', (e) => {
+document.addEventListener("submit", (e) => {
   e.preventDefault();
-  const searchTerm = searchInput.ariaValueMax.trim;
-  // console.log(searchInput) null
+  const searchTerm = searchInput.value.trim;
+  // console.log(searchInput)
   if (searchTerm) {
     fetchMovies(searchTerm);
   }
@@ -18,21 +17,23 @@ document.addEventListener('submit', (e) => {
 
 async function fetchMovies(searchTerm) {
   const movies = await fetch(
-    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`
-  ); 
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
+  );
   const moviesData = await movies.json();
-  if (DataTransfer.Response === 'True') {
-    displayMovies(moviesData);
-  }
-  else{
-    currentMovies = []
-  }
+  if (moviesData.Response === 'True') {
+    currentMovies = moviesData.Search;
+    displayMovies(currentMovies);
+  } 
+  // else {
+  //   currentMovies = [];
+  //   moviesGrid.innerHTML = "<p>No movies found.</p>";
+  // }
 }
 
-function displayMovies(moviesData) {
-  const movieResults = movies.map((movie) => {
-    return 
-    `<div class="movie-card">
+function displayMovies(movies) {
+  const movieResults = movies
+    .map((movie) => {
+      return `<div class="movie-card">
           <img
             class="movie-card__img"
             src=${movie.Poster}
@@ -41,9 +42,8 @@ function displayMovies(moviesData) {
           <h2 class="movie-card__title">${movie.Title}</h2>
           <p class="movie-card__year">${movie.Year}</p>
         </div>`;
-        })
-        .join('');
+    })
+    .join("");
 
-moviesGrid.innerHTML = movieResults;
-  }
-
+  moviesGrid.innerHTML = movieResults;
+}
