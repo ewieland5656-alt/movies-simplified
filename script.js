@@ -1,10 +1,16 @@
-const API_USER = `e2876a`;
+const API_KEY = `e2876a`;
+const searchForm = document.querySelector('#searchForm');
+// console.log(searchForm) null
 const searchInput = document.querySelector(`#searchInput`);
-const searchForm = document.querySelector(`#searchForm`);
+const moviesGrid = document.querySelector(`#moviesGrid`);
 
-document.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const searchTerm = searchInput;
+let currentMovies = [];
+
+
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const searchTerm = searchInput.ariaValueMax.trim;
+  // console.log(searchInput) null
   if (searchTerm) {
     fetchMovies(searchTerm);
   }
@@ -12,14 +18,20 @@ document.addEventListener("submit", function (event) {
 
 async function fetchMovies(searchTerm) {
   const movies = await fetch(
-    `https://www.omdbapi.com/?apikey=${API_USER}&s=${searchTerm}`
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`
   ); 
   const moviesData = await movies.json();
+  if (DataTransfer.Response === 'True') {
+    displayMovies(moviesData);
+  }
+  else{
+    currentMovies = []
+  }
 }
 
-const moviesGrid = document.querySelector(`#moviesGrid`);
-moviesGrid.innerHTML = moviesData.Search.map(
-  (movie) =>
+function displayMovies(moviesData) {
+  const movieResults = movies.map((movie) => {
+    return 
     `<div class="movie-card">
           <img
             class="movie-card__img"
@@ -28,7 +40,10 @@ moviesGrid.innerHTML = moviesData.Search.map(
           />
           <h2 class="movie-card__title">${movie.Title}</h2>
           <p class="movie-card__year">${movie.Year}</p>
-        </div>`,
-).join("");
+        </div>`;
+        })
+        .join('');
 
-fetchMovies(searchTerm);
+moviesGrid.innerHTML = movieResults;
+  }
+
