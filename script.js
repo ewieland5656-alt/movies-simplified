@@ -8,7 +8,7 @@ let currentMovies = [];
 
 document.addEventListener("submit", (e) => {
   e.preventDefault();
-  const searchTerm = searchInput.value.trim;
+  const searchTerm = searchInput.value.trim();
   // console.log(searchInput)
   if (searchTerm) {
     fetchMovies(searchTerm);
@@ -20,14 +20,13 @@ async function fetchMovies(searchTerm) {
     `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
   );
   const moviesData = await movies.json();
-  if (moviesData.Response === 'True') {
+  if (moviesData.Response === "True") {
     currentMovies = moviesData.Search;
     displayMovies(currentMovies);
-  } 
-  // else {
-  //   currentMovies = [];
-  //   moviesGrid.innerHTML = "<p>No movies found.</p>";
-  // }
+  } else {
+    currentMovies = [];
+    moviesGrid.innerHTML = "<p>No movies found.</p>";
+  }
 }
 
 function displayMovies(movies) {
