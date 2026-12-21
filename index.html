@@ -51,7 +51,7 @@
         <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Marvel</p>
         <div>
           <label for="sortSelect">Sort:</label>
-          <select id="sortSelect">
+          <select id="sortSelect" onchange="filterMovies(event)">
             <option value="default">Default</option>
             <option value="a-z">A - Z</option>
             <option value="z-a">Z - A</option>
@@ -65,7 +65,7 @@
         <!-- this is where the search results are displayed -->
         <!-- replace the hardcoded values below with dynamic data from your API.  Hint: use .map inside your javascript file (i.e. script.js)-->
         <div class="movies">
-          
+
         </div>
         <!-- replace the hardcoded values above with dynamic data from your API.  Hint: use .map -->
       </div>
