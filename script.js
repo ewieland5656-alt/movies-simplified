@@ -1,6 +1,5 @@
 const API_KEY = `e2876a`;
 // const searchForm = document.querySelector("#searchForm");
-// // console.log(searchForm)
 // const searchInput = document.querySelector(`#searchInput`);
 // const moviesGrid = document.querySelector(`#moviesGrid`);
 
@@ -9,7 +8,6 @@ const API_KEY = `e2876a`;
 // document.addEventListener("submit", (e) => {
 //   e.preventDefault();
 //   const searchTerm = searchInput.value.trim();
-//   // console.log(searchInput)
 //   if (searchTerm) {
 //     fetchMovies(searchTerm);
 //   }
@@ -47,20 +45,11 @@ const API_KEY = `e2876a`;
 //   moviesGrid.innerHTML = movieResults;
 // }
 
-// <div class="movie-card">
-//           <img
-//             class="movie-card__img"
-//             src="https://m.media-amazon.com/images/M/MV5BNGE0YTVjNzUtNzJjOS00NGNlLTgxMzctZTY4YTE1Y2Y1ZTU4XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
-//             alt=""
-//           />
-//           <h2 class="movie-card__title">The Avengers</h2>
-//           <p class="movie-card__year">2012</p>
-//         </div>
-
 
 async function renderMovies(filter) {
   const moviesWrapper = document.querySelector('.movies');
-const movies = await fetchMovies();
+const movies = await getMovies();
+console.log(movies)
 
  
   if (filter === 'a-z'){
@@ -88,7 +77,6 @@ const moviesHTML = movies
     </div>`
   }).join("");
 
-  console.log(movies)
 
 moviesWrapper.innerHTML = moviesHTML;
 }
@@ -107,6 +95,14 @@ async function fetchMovies() {
   );
    const moviesData = await movies.json();
   return moviesData.Search || [];
+}
+
+function getMovies() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(fetchMovies())
+    }, 1000);
+  })
 }
 
 
