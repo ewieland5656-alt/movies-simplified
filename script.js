@@ -2,6 +2,7 @@ const API_KEY = `e2876a`;
 const searchForm = document.querySelector("#searchForm");
 const searchInput = document.querySelector(`#searchInput`);
 const moviesGrid = document.querySelector(`#moviesGrid`);
+const resultsInfo = document.querySelector(`#resultsInfo`)
 
 let currentMovies = [];
 
@@ -9,23 +10,31 @@ searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const searchTerm = searchInput.value.trim();
   if (searchTerm) {
+    resultsInfo.innerHTML = 
     fetchMovies(searchTerm);
   }
 });
 
 async function fetchMovies(searchTerm) {
+  
+  moviesGrid.innerHTML = '<div class="spinner"></div>';
+  await new Promise((resolve) => setTimeout(resolve, 1000));
   const movies = await fetch(
     `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
   );
   const moviesData = await movies.json();
+ 
   if (moviesData.Response === "True") {
     currentMovies = moviesData.Search;
     displayMovies(currentMovies);
+    
+   
   } else {
     currentMovies = [];
     moviesGrid.innerHTML = "<p> No movies found.</p>";
   }
 }
+
 
 function displayMovies(movies) {
   const movieResults = movies
@@ -48,8 +57,6 @@ function displayMovies(movies) {
 async function renderMovies(filter) {
   const moviesWrapper = document.querySelector(".movies");
   const sortedMovies = [...currentMovies];
-
-  console.log(renderMovies(filter))
 
 
   if (filter === "a-z") {
@@ -74,11 +81,5 @@ function filterMovies(event) {
   renderMovies(event.target.value);
 }
 
-function getMovies() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(renderMovies(filter));
-    }, 1000);
-  });
-}
+
 
