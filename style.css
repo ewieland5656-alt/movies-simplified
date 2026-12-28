@@ -280,9 +280,9 @@ footer {
   margin-top: 20px;
 }
 
-.fa-spinner{
+.fa-spinner {
   color: blue;
-  font-size: 36px;
+  font-size: 72px;
   animation: rotate 600ms infinite linear;
 }
 
